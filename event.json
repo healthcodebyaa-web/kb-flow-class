@@ -1,0 +1,26 @@
+{
+  "title": "Kettlebell Flow",
+  "date": "2026-12-20",
+  "timezone": "America/Bogota",
+  "location": "Parque Santa Paula",
+  "duration_minutes": 60,
+  "price": 10000,
+  "currency": "COP",
+  "slots": [
+    {
+      "id": "09-10",
+      "start": "09:00",
+      "end": "10:00",
+      "capacity": 18
+    },
+    {
+      "id": "10-11",
+      "start": "10:00",
+      "end": "11:00",
+      "capacity": 18
+    }
+  ],
+  "payment_instructions": "Transfiere $10.000 COP a la llave Bre-B:\nhealthcodebyaa@gmail.com\nLuego adjunta tu comprobante de pago.",
+  "contact_url": "https://wa.me/573204342753",
+  "address": "Cra. 14A #1108, Bogotá"
+}

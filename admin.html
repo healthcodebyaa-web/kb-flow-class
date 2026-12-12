@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#002b28">
+  <title>Panel privado · HealthCode</title>
+  <link rel="icon" href="/public/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/admin.css">
+  <script src="/src/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="header"><div class="container nav">
+    <a class="brand" href="/" aria-label="HealthCode, inicio"><span class="brand-symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="730 595 1440 1400" aria-hidden="true"><defs><filter id="brain-cutout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 .74  0 0 0 0 .82  0 5 0 0 -1"/></filter></defs><image href="/public/assets/healthcode.png" width="2918" height="2918" filter="url(#brain-cutout)"/></svg></span><span>Health<span class="brand-blue">Code</span></span></a>
+    <span class="header-note">PANEL PRIVADO</span>
+  </div></header>
+  <main class="container admin-main">
+    <section id="login-panel" class="registration-card login-panel" aria-labelledby="login-title">
+      <p class="eyebrow">Solo para ti</p><h1 id="login-title">Tu comunidad,<br>en un solo lugar.</h1>
+      <p class="admin-description">Inicia sesión para revisar comprobantes y gestionar los cupos de la clase.</p>
+      <form id="login-form">
+        <div class="field"><label for="password">Tu contraseña privada</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"></div>
+        <p id="login-error" class="form-message" role="alert" hidden></p>
+        <button class="button submit-button" type="submit">Entrar al panel <span aria-hidden="true">↗</span></button>
+      </form>
+      <a href="/" class="text-link">Volver a la inscripción</a>
+    </section>
+    <section id="dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="admin-heading"><div><p class="eyebrow">Kettlebell Flow · Edición navideña</p><h1 id="dashboard-title">Tu lista de asistentes.</h1><p class="admin-description" id="event-description"></p></div><div class="admin-top-actions"><button id="password-open" class="admin-secondary" type="button">Cambiar contraseña</button><button id="logout" class="admin-secondary" type="button">Cerrar sesión ↗</button></div></div>
+      <div id="summaries" class="admin-summaries" aria-label="Resumen de cupos por horario"></div>
+      <p class="admin-help">Las inscripciones pendientes y confirmadas reservan un cupo. Eliminar una inscripción libera su cupo; puedes restaurarla desde la lista de eliminadas.</p>
+      <section class="registration-card roster" aria-label="Inscripciones">
+        <div class="admin-toolbar">
+          <div class="field"><label for="search">Buscar persona</label><input type="search" id="search" placeholder="Nombre, celular o código" autocomplete="off"></div>
+          <div class="field"><label for="status-filter">Mostrar</label><select id="status-filter"><option value="active">Inscripciones activas</option><option value="payment_pending_review">Pendientes de revisión</option><option value="confirmed">Confirmadas</option><option value="cancelled">Eliminadas</option><option value="all">Todas</option></select></div>
+          <div class="field"><label for="slot-filter">Horario</label><select id="slot-filter"><option value="all">Todos los horarios</option><option value="unassigned">Sin asignar</option></select></div>
+          <button id="admin-refresh" class="admin-secondary" type="button">Actualizar ↻</button>
+        </div>
+        <p id="admin-message" class="form-message" role="alert" tabindex="-1" hidden></p>
+        <p id="roster-status" class="roster-status" aria-live="polite">Cargando inscripciones…</p>
+        <div class="table-scroll"><table><caption class="visually-hidden">Datos de las personas inscritas y acceso a sus comprobantes</caption><thead><tr><th scope="col">Persona</th><th scope="col">Horario</th><th scope="col">Estado</th><th scope="col">Comprobante</th><th scope="col">Gestión</th></tr></thead><tbody id="registrations"></tbody></table></div>
+        <p id="empty-list" class="empty-list" hidden>No hay inscripciones para estos filtros.</p>
+      </section>
+    </section>
+  </main>
+  <dialog id="person-dialog" class="admin-dialog" aria-labelledby="person-title">
+    <div class="dialog-heading"><p class="eyebrow">Revisar inscripción</p><button type="button" class="dialog-close" data-close="person-dialog" aria-label="Cerrar detalles">×</button></div>
+    <h2 id="person-title"></h2><dl id="person-data" class="person-data"></dl>
+    <a id="person-receipt" class="receipt-link" target="_blank" rel="noopener noreferrer">Abrir comprobante en otra pestaña ↗</a>
+    <img id="receipt-preview" class="receipt-preview" alt="Comprobante de pago de esta inscripción" hidden>
+    <form id="person-form">
+      <div class="field"><label for="person-slot">Horario de la clase</label><select id="person-slot" required></select></div>
+      <p id="person-error" class="form-message" role="alert" hidden></p>
+      <div class="person-actions"><button class="button submit-button" id="confirm-person" type="submit">Confirmar y reservar cupo <span aria-hidden="true">✓</span></button><button id="save-person" class="admin-secondary" type="button">Guardar horario</button><button id="delete-person" class="admin-danger" type="button">Eliminar y liberar cupo</button></div>
+      <p class="admin-help">Confirma después de comprobar que el pago corresponde al evento.</p>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="admin-dialog small-dialog" aria-labelledby="delete-title"><h2 id="delete-title">¿Eliminar esta inscripción?</h2><p id="delete-description" class="admin-description"></p><p class="admin-help">Se liberará su cupo. El registro y su comprobante quedan en Eliminadas para que puedas restaurarlos.</p><div class="dialog-actions"><button type="button" data-close="delete-dialog" class="admin-secondary">Conservar inscripción</button><button type="button" id="delete-confirm" class="admin-danger">Eliminar y liberar</button></div><p id="delete-error" class="form-message" role="alert" hidden></p></dialog>
+  <dialog id="password-dialog" class="admin-dialog small-dialog" aria-labelledby="password-title"><div class="dialog-heading"><p class="eyebrow">Tu acceso privado</p><button type="button" class="dialog-close" data-close="password-dialog" aria-label="Cerrar cambio de contraseña">×</button></div><h2 id="password-title">Cambiar contraseña.</h2><form id="password-form"><div class="field"><label for="current-password">Contraseña actual</label><input id="current-password" type="password" autocomplete="current-password" required maxlength="256"></div><div class="field"><label for="new-password">Nueva contraseña · Mínimo 12 caracteres</label><input id="new-password" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></div><div class="field"><label for="repeat-password">Repite la nueva contraseña</label><input id="repeat-password" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></div><p id="password-error" class="form-message" role="alert" hidden></p><button class="button submit-button" type="submit">Guardar contraseña <span aria-hidden="true">↗</span></button><p class="admin-help">Al cambiarla se cerrarán todas las sesiones.</p></form></dialog>
+</body>
+</html>
