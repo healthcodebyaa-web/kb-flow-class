@@ -1,6 +1,6 @@
 # Kettlebell Flow · HealthCode
 
-Inscripciones para el domingo **20 de diciembre de 2026**, en **Parque Santa Paula, Cra. 14A #1108, Bogotá**. Hay dos clases: **9:00–10:00 y 10:00–11:00**, con **18 cupos por horario**. Valor: **$10.000 COP**, sin camiseta ni hidratación.
+Inscripciones para el domingo **20 de diciembre de 2026**, en **Parque Santa Paula, Cra. 14A #110-08, Bogotá**. Hay dos clases: **9:00–10:00 y 10:00–11:00**, con **18 cupos por horario**. Valor: **$10.000 COP**, sin camiseta ni hidratación.
 
 El diseño incorpora el cerebro de HealthCode grabado en la kettlebell y un bloque de alianza con ROUTE · Fitness & Well-being Studio, con las tres franjas de color del flyer final.
 
